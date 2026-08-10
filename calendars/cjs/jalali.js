@@ -42,7 +42,19 @@ const jalali = {
     );
   },
   leapsLength(year) {
-    return (((474 + mod(year - 474, 2820)) * 682 - 110) / 2816) | 0;
+    // Number of leap years in [1, year). Must use the same 33-year rule as
+    // isLeap(); the previous Birashk 2820-year formula disagreed for most years.
+    if (year <= 1) return 0;
+
+    const n = year - 1;
+    const fullCycles = (n / 33) | 0;
+    let count = fullCycles * 8;
+
+    for (let y = fullCycles * 33 + 1; y <= n; y++) {
+      if (this.isLeap(y)) count++;
+    }
+
+    return count;
   },
   guessYear(days, currentYear) {
     let year = ~~((days + 0.5) / 365.241);
@@ -53,6 +65,3 @@ const jalali = {
 
 module.exports = jalali;
 
-function mod(a, b) {
-  return a - b * ((a / b) | 0);
-}
