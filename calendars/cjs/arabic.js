@@ -54,8 +54,11 @@ const arabic = {
     /**
      * https://journals.ut.ac.ir/article_11492_b7ee99a28a785c87ca1f26a4449f4226.pdf
      * page 34
+     *
+     * Exact integer form of round((11/30)*(year-1)). The previous float
+     * expression under-counts for some years where (year-1)%30===15.
      */
-    return ((11 / 30) * (year - 1) + 0.5) | 0;
+    return Math.floor((11 * (year - 1) + 15) / 30);
   },
   guessYear(days, currentYear) {
     let year = ~~((days - 0.5) / 354.366);
