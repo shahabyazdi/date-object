@@ -818,7 +818,7 @@ class DateObject {
   get weekDay() {
     if (!this.isValid) return {};
 
-    let index = (this.toJulianDay() + 3) % 7;
+    let index = (this.toJulianDay() + 2) % 7;
 
     return this.#getWeekDays()[index];
   }

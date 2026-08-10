@@ -2,7 +2,7 @@ const julian = {
   name: "julian",
   startYear: 1,
   yearLength: 365,
-  epoch: 1721422,
+  epoch: 1721423,
   century: 20,
   weekStartDayIndex: 1,
   getMonthLengths(isLeap) {
