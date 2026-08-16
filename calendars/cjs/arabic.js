@@ -2,7 +2,7 @@ const arabic = {
   name: "arabic",
   startYear: 1,
   yearLength: 354,
-  epoch: 1948438,
+  epoch: 1948439,
   century: 14,
   weekStartDayIndex: 0,
   getMonthLengths(isLeap) {

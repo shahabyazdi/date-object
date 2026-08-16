@@ -2,7 +2,7 @@ const indian = {
   name: "indian",
   startYear: 0,
   yearLength: 365,
-  epoch: 1749628,
+  epoch: 1749629,
   century: 19,
   weekStartDayIndex: 1,
   getMonthLengths(isLeap) {

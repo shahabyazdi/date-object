@@ -2,7 +2,7 @@ const gregorian = {
   name: "gregorian",
   startYear: 1,
   yearLength: 365,
-  epoch: 1721424,
+  epoch: 1721425,
   century: 20,
   weekStartDayIndex: 1,
   getMonthLengths(isLeap) {
